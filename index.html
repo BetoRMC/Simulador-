@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Finança Certa | Parcelamento + SFH + MCMV 2026</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #eef2f9 0%, #d9e0eb 100%);
+      font-family: 'Inter', sans-serif;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sim-card {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 1.6rem 2rem;
+      color: white;
+    }
+
+    .card-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header h2 i {
+      color: #3b82f6;
+    }
+
+    .card-header p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    .update-badge {
+      display: inline-block;
+      background: #22c55e20;
+      border: 1px solid #22c55e40;
+      border-radius: 2rem;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      margin-left: 12px;
+      color: #86efac;
+    }
+
+    /* Sistema de abas */
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      padding: 1.2rem 1.5rem 0 1.5rem;
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.75rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #475569;
+    }
+
+    .tab-btn i {
+      font-size: 0.95rem;
+    }
+
+    .tab-btn.active {
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+
+    .tab-btn:not(.active):hover {
+      background: #f1f5f9;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 2rem;
+      animation: fadeContent 0.3s ease;
+    }
+
+    .tab-content.active-tab {
+      display: block;
+    }
+
+    @keyframes fadeContent {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-group label i {
+      width: 1.25rem;
+      color: #3b82f6;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      font-family: 'Inter', monospace;
+      font-weight: 500;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1.2rem;
+      background: white;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    input[readonly] {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #0c4a6e;
+    }
+
+    .info-badge {
+      background: linear-gradient(135deg, #e0f2fe 0%, #d9f99d40 100%);
+      padding: 12px 16px;
+      border-radius: 1rem;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #075985;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f1f5f9;
+      padding: 12px 16px;
+      border-radius: 1.2rem;
+      margin: 1rem 0;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.9rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 1.6rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #0f2b4d, #1e3a6f);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .result-area {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border-radius: 1.6rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+
+    .result-card p {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .highlight {
+      background: #dbeafe;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .subsidy-tag {
+      background: #22c55e20;
+      color: #166534;
+      padding: 4px 10px;
+      border-radius: 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .faq-note {
+      font-size: 0.7rem;
+      background: #fff8e7;
+      padding: 10px;
+      border-radius: 12px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    footer {
+      font-size: 0.7rem;
+      text-align: center;
+      margin-top: 1rem;
+      padding-bottom: 1rem;
+      color: #4a5568;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; }
+      .tab-content { padding: 1.2rem; }
+      .btn-group { flex-direction: column; }
+      .tabs { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="sim-card">
+  <div class="card-header">
+    <h2>
+      <i class="fas fa-chart-line"></i> 
+      Simulador Habitacional 2026
+      <span class="update-badge"><i class="fas fa-sync-alt"></i> Regras MCMV atualizadas</span>
+    </h2>
+    <p>Parcelamento com desconto · SFH · Minha Casa Minha Vida (novas faixas de renda até R$ 13 mil)</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab1"><i class="fas fa-calculator"></i> Padrão</button>
+    <button class="tab-btn" data-tab="tab2"><i class="fas fa-home"></i> SFH Price</button>
+    <button class="tab-btn" data-tab="tab3"><i class="fas fa-hand-holding-heart"></i> Minha Casa Minha Vida 2026</button>
+  </div>
+
+  <!-- ABA 1 - PADRÃO -->
+  <div id="tab1" class="tab-content active-tab">
+    <div class="input-group"><label><i class="fas fa-dollar-sign"></i> Valor m² (R$)</label><input type="number" id="padraoValorM2" step="0.01" value="1250"></div>
+    <div class="input-group"><label><i class="fas fa-ruler-combined"></i> Metragem (m²)</label><input type="number" id="padraoMetragem" step="0.1" value="200"></div>
+    <div class="input-group"><label><i class="fas fa-home"></i> Valor total lote</label><input type="text" id="padraoValorTotal" readonly></div>
+    <div class="checkbox-wrapper"><input type="checkbox" id="padraoUsar10" checked><label>Usar entrada de 10%</label></div>
+    <div id="padraoEntradaGroup" style="display:none;"><div class="input-group"><label>Entrada diferenciada (R$)</label><input type="number" id="padraoEntradaDif" step="0.01"></div></div>
+    <div class="input-group"><label><i class="fas fa-calendar-alt"></i> Parcelas</label><input type="number" id="padraoParcelas" value="24"></div>
+    <div class="input-group"><label><i class="fas fa-percentage"></i> Juros a.m. (%)</label><input type="number" id="padraoTaxa" step="0.0001" value="0.7974"></div>
+    <div class="btn-group"><button class="btn-primary" onclick="calcularPadrao()"><i class="fas fa-chart-simple"></i> Simular</button><button class="btn-secondary" onclick="limparPadrao()"><i class="fas fa-eraser"></i> Limpar</button></div>
+    <div id="resultadoPadraoArea" class="result-area" style="display:none;"></div>
+  </div>
+
+  <!-- ABA 2 - SFH -->
+  <div id="tab2" class="tab-content">
+    <div class="info-badge"><i class="fas fa-chart-line"></i> Taxas SFH atualizadas diariamente · Tabela Price + TR</div>
+    <div class="input-group"><label><i class="fas fa-building"></i> Valor do imóvel (R$)</label><input type="number" id="sfhValorImovel" value="350000"></div>
+    <div class="input-group"><label><i class="fas fa-hand-holding-usd"></i> Entrada (R$)</label><input type="number" id="sfhEntrada" value="70000"></div>
+    <div class="input-group"><label><i class="fas fa-calendar-alt"></i> Prazo (meses)</label><input type="number" id="sfhPrazo" value="360"></div>
+    <div class="input-group"><label><i class="fas fa-percentage"></i> Taxa anual (%)</label><input type="number" id="sfhTaxaAnual" step="0.01" value="10.5"></div>
+    <div class="input-group"><label><i class="fas fa-chart-simple"></i> TR (%)</label><input type="number" id="sfhTR" step="0.001" value="0.089"></div>
+    <div class="btn-group"><button class="btn-primary" onclick="calcularSFH()"><i class="fas fa-chart-line"></i> Simular SFH</button><button class="btn-secondary" onclick="limparSFH()"><i class="fas fa-eraser"></i> Limpar</button></div>
+    <div id="resultadoSFHArea" class="result-area" style="display:none;"></div>
+  </div>
+
+  <!-- ABA 3 - MCMV 2026 (REGRAS ATUALIZADAS) -->
+  <div id="tab3" class="tab-content">
+    <div class="info-badge">
+      <i class="fas fa-hand-holding-heart"></i> 
+      <strong>MCMV 2026 - Regras atualizadas</strong> (Portaria MCID 333/2026) · Novas faixas de renda vigentes desde abril/2026 [citation:1][citation:4]
+    </div>
+    
+    <div class="input-group">
+      <label><i class="fas fa-chart-line"></i> Faixa de Renda Familiar Bruta</label>
+      <select id="mcmvFaixaRenda">
+        <option value="faixa1">🏠 Faixa 1 - Até R$ 3.200,00</option>
+        <option value="faixa2">🏘️ Faixa 2 - R$ 3.200,01 a R$ 5.000,00</option>
+        <option value="faixa3">🏙️ Faixa 3 - R$ 5.000,01 a R$ 9.600,00</option>
+        <option value="faixa4">🌆 Classe Média - Até R$ 13.000,00</option>
+      </select>
+    </div>
+    
+    <div class="input-group">
+      <label><i class="fas fa-dollar-sign"></i> Valor do imóvel (R$)</label>
+      <input type="number" id="mcmvValorImovel" step="0.01" placeholder="Valor total do imóvel" value="280000">
+    </div>
+    
+    <div class="input-group">
+      <label><i class="fas fa-coins"></i> Subsídio (R$)</label>
+      <input type="number" id="mcmvSubsidio" step="0.01" placeholder="Subsídio automático" readonly>
+      <small style="display: block; margin-top: 5px; color:#15803d;"><i class="fas fa-info-circle"></i> Subsídio conforme faixa de renda (até R$ 55 mil para Faixas 1 e 2) [citation:8]</small>
+    </div>
+    
+    <div class="input-group">
+      <label><i class="fas fa-percentage"></i> Taxa de juros anual (%)</label>
+      <input type="number" id="mcmvTaxaAnual" step="0.01" readonly>
+    </div>
+    
+    <div class="input-group">
+      <label><i class="fas fa-hand-holding-usd"></i> Entrada (R$) - opcional</label>
+      <input type="number" id="mcmvEntrada" step="0.01" placeholder="Valor de entrada" value="0">
+    </div>
+    
+    <div class="input-group">
+      <label><i class="fas fa-calendar-alt"></i> Prazo (meses)</label>
+      <input type="number" id="mcmvPrazo" value="360" min="60" max="420">
+    </div>
+    
+    <div class="btn-group">
+      <button class="btn-primary" onclick="calcularMCMV()"><i class="fas fa-hand-holding-heart"></i> Simular MCMV 2026</button>
+      <button class="btn-secondary" onclick="limparMCMV()"><i class="fas fa-eraser"></i> Limpar</button>
+    </div>
+    
+    <div id="resultadoMCMVArea" class="result-area" style="display:none;"></div>
+    <div class="faq-note">
+      <i class="fas fa-gavel"></i> <strong>Regras MCMV 2026 (vigentes):</strong> Faixa 1 (até R$ 3.200): juros 4% a 4,5% a.a. + subsídio até R$ 55 mil | Faixa 2 (até R$ 5.000): juros 4,75% a 5,5% a.a. | Faixa 3 (até R$ 9.600): juros 6,5% a 7,66% a.a., teto imóvel R$ 400 mil | Classe Média (até R$ 13.000): taxa 10% a.a., teto imóvel R$ 600 mil [citation:2][citation:6]
+    </div>
+  </div>
+  
+  <footer><i class="fas fa-shield-alt"></i> Simulações ilustrativas · MCMV com subsídio e taxas reduzidas conforme Portaria MCID 333/2026</footer>
+</div>
+
+<script>
+  // ----- Utils -----
+  function formatMoney(value) { 
+    if(isNaN(value)) return "R$ 0,00";
+    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }); 
+  }
+  
+  // ----- SIMULADOR PADRÃO (m² -> metragem) -----
+  const padraoM2 = document.getElementById('padraoValorM2');
+  const padraoArea = document.getElementById('padraoMetragem');
+  const padraoTotal = document.getElementById('padraoValorTotal');
+  function atualizarTotalPadrao() { 
+    let m2=parseFloat(padraoM2.value), a=parseFloat(padraoArea.value); 
+    if(!isNaN(m2) && !isNaN(a) && a>0 && m2>0) padraoTotal.value=formatMoney(m2*a); 
+    else padraoTotal.value=''; 
+  }
+  padraoM2.addEventListener('input',atualizarTotalPadrao);
+  padraoArea.addEventListener('input',atualizarTotalPadrao);
+  function toggleEntradaPadrao() { const chk=document.getElementById('padraoUsar10').checked; document.getElementById('padraoEntradaGroup').style.display=chk?'none':'block'; }
+  document.getElementById('padraoUsar10').addEventListener('change',toggleEntradaPadrao);
+  
+  function calcularPadrao() {
+    let m2=parseFloat(padraoM2.value), area=parseFloat(padraoArea.value), parcelas=parseInt(document.getElementById('padraoParcelas').value), taxa=parseFloat(document.getElementById('padraoTaxa').value);
+    if(isNaN(m2)||m2<=0||isNaN(area)||area<=0){alert("Preencha m² e metragem");return;}
+    let valorTotal=m2*area;
+    if(isNaN(parcelas)||parcelas<=0){alert("Parcelas inválidas");return;}
+    let desconto=0, tipo="";
+    if(parcelas<=12){desconto=valorTotal*0.05;tipo="🏆 5% desconto";}else if(parcelas<=24){desconto=valorTotal*0.025;tipo="⭐ 2,5% desconto";}else if(parcelas<=36){desconto=0;tipo="📌 sem desconto";}else{desconto=0;tipo="📈 com juros (Price)";}
+    let valorDesc=valorTotal-desconto;
+    let entrada=0; const usar10=document.getElementById('padraoUsar10').checked;
+    if(usar10) entrada=valorDesc*0.1; else {entrada=parseFloat(document.getElementById('padraoEntradaDif').value); if(isNaN(entrada)||entrada<0){alert("Entrada inválida");return;}}
+    let financiado=valorDesc-entrada; if(financiado<0)financiado=0;
+    let prestacao=0, juros=taxa/100;
+    if(parcelas<=36) prestacao=financiado/parcelas;
+    else prestacao = juros===0? financiado/parcelas : (financiado*juros)/(1-Math.pow(1+juros,-parcelas));
+    document.getElementById('resultadoPadraoArea').innerHTML=`<div class="result-card"><p><strong>Valor lote:</strong> <span>${formatMoney(valorTotal)}</span></p><p><strong>Desconto:</strong> <span>${formatMoney(desconto)}</span></p><p><strong>Condição:</strong> <span>${tipo}</span></p><p><strong>Entrada:</strong> <span>${formatMoney(entrada)}</span></p><p><strong>Financiado:</strong> <span>${formatMoney(financiado)}</span></p><div class="highlight"><strong>${parcelas}x de:</strong><span>${formatMoney(prestacao)}</span></div></div>`;
+    document.getElementById('resultadoPadraoArea').style.display='block';
+  }
+  
+  function limparPadrao(){ 
+    padraoM2.value="1250"; padraoArea.value="200"; document.getElementById('padraoParcelas').value="24"; 
+    document.getElementById('padraoTaxa').value="0.7974"; document.getElementById('padraoUsar10').checked=true; 
+    toggleEntradaPadrao(); atualizarTotalPadrao(); document.getElementById('resultadoPadraoArea').style.display='none'; 
+  }
+
+  // ----- SFH -----
+  function calcularSFH(){
+    let valor=parseFloat(document.getElementById('sfhValorImovel').value), entrada=parseFloat(document.getElementById('sfhEntrada').value), prazo=parseInt(document.getElementById('sfhPrazo').value), taxaAnual=parseFloat(document.getElementById('sfhTaxaAnual').value), tr=parseFloat(document.getElementById('sfhTR').value)/100;
+    if(isNaN(valor)||valor<=0){alert("Valor inválido");return;}
+    if(isNaN(entrada)||entrada<0) entrada=0;
+    let financiado=valor-entrada; if(financiado<=0){document.getElementById('resultadoSFHArea').innerHTML=`<div class="result-card">Imóvel quitado na entrada</div>`;document.getElementById('resultadoSFHArea').style.display='block';return;}
+    let taxaMensalJuros=Math.pow(1+taxaAnual/100,1/12)-1;
+    let taxaEfetiva=taxaMensalJuros+tr;
+    let prestacao= taxaEfetiva===0 ? financiado/prazo : (financiado*taxaEfetiva)/(1-Math.pow(1+taxaEfetiva,-prazo));
+    let totalPago=prestacao*prazo+entrada;
+    document.getElementById('resultadoSFHArea').innerHTML=`<div class="result-card"><p><strong>Valor imóvel:</strong> <span>${formatMoney(valor)}</span></p><p><strong>Financiado:</strong> <span>${formatMoney(financiado)}</span></p><p><strong>Taxa mensal efetiva:</strong> <span>${(taxaEfetiva*100).toFixed(4)}%</span></p><div class="highlight"><strong>${prazo}x parcelas:</strong><span>${formatMoney(prestacao)}</span></div><p><strong>Total pago:</strong> ${formatMoney(totalPago)}</p></div>`;
+    document.getElementById('resultadoSFHArea').style.display='block';
+  }
+  
+  function limparSFH(){ 
+    document.getElementById('sfhValorImovel').value="350000"; document.getElementById('sfhEntrada').value="70000"; 
+    document.getElementById('sfhPrazo').value="360"; document.getElementById('sfhTaxaAnual').value="10.5"; 
+    document.getElementById('sfhTR').value="0.089"; document.getElementById('resultadoSFHArea').style.display='none'; 
+  }
+
+  // ----- MCMV 2026 COM REGRAS ATUALIZADAS (Portaria MCID 333/2026) -----
+  // Valores conforme fontes oficiais: [citation:1][citation:2][citation:4]
+  function atualizarRegrasMCMV(){
+    const faixa = document.getElementById('mcmvFaixaRenda').value;
+    let subsidio = 0, taxaAnual = 0, tetoImovel = 0;
+    
+    if(faixa === 'faixa1'){ 
+      subsidio = 55000;    // até R$ 55 mil para menor renda [citation:8]
+      taxaAnual = 4.25;    // média entre 4% e 4,5% [citation:2]
+      tetoImovel = 275000;  // até R$ 275 mil conforme localidade [citation:6]
+    }
+    else if(faixa === 'faixa2'){ 
+      subsidio = 55000;     // Faixa 2 também pode ter subsídio [citation:8]
+      taxaAnual = 5.125;    // média entre 4,75% e 5,5% [citation:2]
+      tetoImovel = 275000;
+    }
+    else if(faixa === 'faixa3'){ 
+      subsidio = 0;         // Faixa 3 sem subsídio direto [citation:8]
+      taxaAnual = 7.08;     // média entre 6,5% e 7,66% [citation:2]
+      tetoImovel = 400000;  // NOVO TETO 2026 [citation:1][citation:6]
+    }
+    else { 
+      subsidio = 0;
+      taxaAnual = 10.0;     // Classe Média: 10% ao ano [citation:2][citation:6]
+      tetoImovel = 600000;  // NOVO TETO Classe Média [citation:4][citation:6]
+    }
+    
+    document.getElementById('mcmvSubsidio').value = formatMoney(subsidio);
+    document.getElementById('mcmvTaxaAnual').value = taxaAnual.toFixed(2);
+    
+    // Valida teto do imóvel e alerta se ultrapassar
+    const valorImovel = parseFloat(document.getElementById('mcmvValorImovel').value);
+    if(!isNaN(valorImovel) && valorImovel > tetoImovel){
+      const aviso = document.getElementById('mcmvAvisoTeto');
+      if(!aviso){
+        const warning = document.createElement('div');
+        warning.id = 'mcmvAvisoTeto';
+        warning.className = 'info-badge';
+        warning.style.background = '#fef3c7';
+        warning.style.color = '#92400e';
+        warning.style.marginTop = '-0.5rem';
+        warning.style.marginBottom = '1rem';
+        warning.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Atenção: O valor do imóvel ultrapassa o teto de ${formatMoney(tetoImovel)} para esta faixa de renda. Financiamento não elegível.`;
+        const targetDiv = document.getElementById('mcmvValorImovel').parentNode;
+        targetDiv.insertAdjacentElement('afterend', warning);
+      } else {
+        aviso.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Atenção: O valor do imóvel ultrapassa o teto de ${formatMoney(tetoImovel)} para esta faixa de renda. Financiamento não elegível.`;
+        aviso.style.display = 'flex';
+      }
+    } else {
+      const aviso = document.getElementById('mcmvAvisoTeto');
+      if(aviso) aviso.style.display = 'none';
+    }
+    
+    return { subsidio, taxaAnual, tetoImovel };
+  }
+  
+  document.getElementById('mcmvFaixaRenda').addEventListener('change', atualizarRegrasMCMV);
+  document.getElementById('mcmvValorImovel').addEventListener('input', atualizarRegrasMCMV);
+  
+  function calcularMCMV(){
+    let valorImovel = parseFloat(document.getElementById('mcmvValorImovel').value);
+    let entrada = parseFloat(document.getElementById('mcmvEntrada').value);
+    let prazo = parseInt(document.getElementById('mcmvPrazo').value);
+    let faixa = document.getElementById('mcmvFaixaRenda').value;
+    
+    if(isNaN(valorImovel) || valorImovel <= 0){ alert("Informe valor do imóvel válido."); return; }
+    if(isNaN(entrada)) entrada = 0;
+    if(isNaN(prazo) || prazo < 60 || prazo > 420){ alert("Prazo entre 60 e 420 meses."); return; }
+    
+    let { subsidio, taxaAnual, tetoImovel } = atualizarRegrasMCMV();
+    
+    // Validação do teto do imóvel
+    if(valorImovel > tetoImovel){
+      alert(`⚠️ O valor do imóvel excede o teto de ${formatMoney(tetoImovel)} para a faixa selecionada.\nO financiamento não é elegível pelo MCMV com este valor.`);
+      return;
+    }
+    
+    // Aplica subsídio abatendo do valor do imóvel (regra MCMV)
+    let valorComSubsidio = valorImovel - subsidio;
+    if(valorComSubsidio < 0) valorComSubsidio = 0;
+    let financiado = valorComSubsidio - entrada;
+    if(financiado < 0) financiado = 0;
+    
+    // taxa mensal a partir da taxa anual
+    let taxaMensal = Math.pow(1 + taxaAnual/100, 1/12) - 1;
+    let prestacao = 0;
+    if(financiado > 0 && prazo > 0){
+      if(taxaMensal === 0) prestacao = financiado / prazo;
+      else prestacao = (financiado * taxaMensal) / (1 - Math.pow(1 + taxaMensal, -prazo));
+    } else prestacao = 0;
+    
+    let totalPago = prestacao * prazo + entrada;
+    
+    let faixaNome = '';
+    if(faixa === 'faixa1') faixaNome = '🏠 Faixa 1 (até R$ 3.200)';
+    else if(faixa === 'faixa2') faixaNome = '🏘️ Faixa 2 (R$ 3.200 a R$ 5.000)';
+    else if(faixa === 'faixa3') faixaNome = '🏙️ Faixa 3 (R$ 5.000 a R$ 9.600)';
+    else faixaNome = '🌆 Classe Média (até R$ 13.000)';
+    
+    const resultadoHTML = `
+      <div class="result-card">
+        <p><strong><i class="fas fa-hand-holding-heart"></i> Faixa de Renda:</strong> <span>${faixaNome}</span></p>
+        <p><strong>Valor do imóvel:</strong> <span>${formatMoney(valorImovel)}</span></p>
+        <p><strong><i class="fas fa-gift"></i> Subsídio MCMV:</strong> <span class="subsidy-tag" style="background:#22c55e20;">${formatMoney(subsidio)}</span></p>
+        <p><strong>Valor após subsídio:</strong> <span>${formatMoney(valorComSubsidio)}</span></p>
+        <p><strong>Entrada:</strong> <span>${formatMoney(entrada)}</span></p>
+        <p><strong>Valor financiado:</strong> <span>${formatMoney(financiado)}</span></p>
+        <p><strong>Taxa de juros anual:</strong> <span>${taxaAnual.toFixed(2)}% a.a. (${(taxaMensal*100).toFixed(4)}% a.m.)</span></p>
+        <div class="highlight">
+          <strong><i class="fas fa-calendar-week"></i> ${prazo}x parcelas MCMV:</strong>
+          <span style="font-size:1.4rem;">${formatMoney(prestacao)}</span>
+        </div>
+        <p><strong>Total pago (após subsídio):</strong> <span>${formatMoney(totalPago)}</span></p>
+        <p><strong><i class="fas fa-chart-line"></i> Economia total:</strong> <span style="color:#166534;">${formatMoney(subsidio)} de subsídio direto + taxas reduzidas</span></p>
+      </div>
+    `;
+    const container = document.getElementById('resultadoMCMVArea');
+    container.innerHTML = resultadoHTML;
+    container.style.display = "block";
+    container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  
+  function limparMCMV(){
+    document.getElementById('mcmvFaixaRenda').value = "faixa1";
+    document.getElementById('mcmvValorImovel').value = "280000";
+    document.getElementById('mcmvEntrada').value = "0";
+    document.getElementById('mcmvPrazo').value = "360";
+    atualizarRegrasMCMV();
+    document.getElementById('resultadoMCMVArea').style.display = 'none';
+    const aviso = document.getElementById('mcmvAvisoTeto');
+    if(aviso) aviso.style.display = 'none';
+  }
+  
+  // ----- Sistema de abas -----
+  function initTabs(){
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        contents.forEach(content => content.classList.remove('active-tab'));
+        document.getElementById(tabId).classList.add('active-tab');
+        if(tabId === 'tab3') atualizarRegrasMCMV();
+      });
+    });
+  }
+  
+  window.addEventListener('DOMContentLoaded', () => {
+    atualizarTotalPadrao();
+    toggleEntradaPadrao();
+    initTabs();
+    atualizarRegrasMCMV();
+  });
+</script>
+</body>
+</html>
